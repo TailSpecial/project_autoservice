@@ -1,0 +1,32 @@
+[
+  {
+    "index_name": "idx_clients_name",
+    "query": "SELECT * FROM clients WHERE name = 'Иванов Иван'",
+    "n_repeats": 5000,
+    "plan_no_idx": "SCAN clients",
+    "time_no_idx": 2.111,
+    "plan_with_idx": "SEARCH clients USING INDEX idx_clients_name (name=?)",
+    "time_with_idx": 0.1856,
+    "speedup": 11.38
+  },
+  {
+    "index_name": "idx_works_status_date",
+    "query": "SELECT * FROM works WHERE status = 'completed' AND work_date BETWEEN '2026-01-01' AND '2026-01-15'",
+    "n_repeats": 2000,
+    "plan_no_idx": "SCAN works",
+    "time_no_idx": 2.1116,
+    "plan_with_idx": "SEARCH works USING INDEX idx_works_status_date (status=? AND work_date>? AND work_date<?)",
+    "time_with_idx": 0.8197,
+    "speedup": 2.58
+  },
+  {
+    "index_name": "idx_works_car",
+    "query": "SELECT * FROM works WHERE car_id = 1234",
+    "n_repeats": 5000,
+    "plan_no_idx": "SCAN works",
+    "time_no_idx": 1.8672,
+    "plan_with_idx": "SEARCH works USING INDEX idx_works_car (car_id=?)",
+    "time_with_idx": 0.2203,
+    "speedup": 8.47
+  }
+]
